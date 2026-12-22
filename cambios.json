@@ -1,44 +1,4 @@
 {
- "at": "2026-12-22T15:56:04.476253+00:00",
- "recetas": {
-  "affogato": {
-   "allergens": "leche; los demás dependen del sabor del gelato",
-   "cat": "dolci",
-   "crit": "Gelato congelado hasta el momento de servir.",
-   "id": "affogato",
-   "ing": [
-    {
-     "n": "Gelato de la casa",
-     "q": "1 bola · ? g"
-    },
-    {
-     "n": "Espresso",
-     "q": "1 taza"
-    }
-   ],
-   "links": [
-    "base-de-gelato-artegel"
-   ],
-   "pending": [
-    "? Gramos de gelato. ¿El café va encima o aparte? ¿Qué gelato y qué topping lleva el de pistacho?"
-   ],
-   "photos": [
-    "img/a-4c9b757cc951316017b71f84f95b232e.jpg"
-   ],
-   "plate": [],
-   "steps": [
-    "Lávese las manos. Coloque 1 bola de gelato en copa fría.",
-    "Vierta espresso recién hecho.",
-    "Lleve a la mesa sin esperar, se derrite rápido."
-   ],
-   "store": "al momento",
-   "time": "3 min",
-   "title": "Affogato",
-   "tools": "Cuchara de gelato · máquina de espresso · copa o taza",
-   "unit": "porciones",
-   "why": "El café caliente derrite el borde del gelato y forma la crema.",
-   "wrong": "",
-   "yield": "1 porción"
-  }
- }
+ "at": "2026-12-22T19:40:34.486302+00:00",
+ "recetas": {}
 }
