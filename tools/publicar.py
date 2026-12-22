@@ -2,11 +2,18 @@
 import sys,os,json,re,glob,datetime
 from PIL import Image,ImageOps
 
-ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng'}
+ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp'}
 ID_RE=re.compile(r'^[a-z0-9-]+$')
 UPLOAD_RE=re.compile(r'/_blob/([A-Za-z0-9_-]+)')
 PHOTO_RE=re.compile(r'^img/[A-Za-z0-9._-]+$')
 ASSET_DIR='img'
+
+def sizes_ok(v):
+    num=lambda x:isinstance(x,(int,float)) and not isinstance(x,bool)
+    return isinstance(v,list) and len(v)>0 and all(isinstance(z,dict) and set(z)=={'n','u','f','p'} and isinstance(z['n'],str) and isinstance(z['u'],str) and num(z['f']) and 0<z['f']<=100 and num(z['p']) and z['p']>=0 for z in v)
+
+def sp_ok(v):
+    return isinstance(v,dict) and all(k.isdigit() and isinstance(x,str) and PHOTO_RE.fullmatch(x) and os.path.isfile(x) for k,x in v.items())
 
 def resize(src,dst):
     with Image.open(src) as im:
@@ -63,6 +70,10 @@ def main():
         fotos=data.get('photos') or []
         if not isinstance(fotos,list) or not all(isinstance(p,str) for p in fotos):
             sys.exit(f'Invalid photos line {num}')
+        if 'sizes' in data and not sizes_ok(data['sizes']):
+            sys.exit(f'Invalid sizes line {num}')
+        if 'sp' in data and not sp_ok(data['sp']):
+            sys.exit(f'Invalid sp line {num}')
         clean={k:v for k,v in data.items() if k in ALLOWED_KEYS}
         clean['id']=rid
         clean['photos']=[]
