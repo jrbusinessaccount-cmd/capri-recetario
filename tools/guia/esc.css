@@ -1,0 +1,18 @@
+.mv{animation:mv var(--d,1.5s) ease-in-out infinite alternate}@keyframes mv{from{transform:translate(var(--x0),var(--y0))}to{transform:translate(var(--x1),var(--y1))}}
+.mr{animation:mr var(--d,1.5s) ease-in-out infinite alternate}@keyframes mr{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
+.fa{animation:fa var(--d,2s) ease-in infinite}@keyframes fa{0%{transform:none;opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--y1));opacity:0}}
+.up{animation:upp var(--d,2s) ease-out infinite}@keyframes upp{0%{transform:none;opacity:0}25%{opacity:.9}100%{transform:translateY(var(--y1));opacity:0}}
+.ap{animation:apx var(--d,3s) infinite}@keyframes apx{0%,48%{opacity:0}62%,100%{opacity:1}}
+.bl{animation:blx var(--d,2s) infinite}@keyframes blx{0%,40%{opacity:1}65%,90%{opacity:0}100%{opacity:1}}
+.gi{animation:gix var(--d,2s) linear infinite}@keyframes gix{to{transform:rotate(360deg)}}
+.gx{animation:gxx var(--d,.3s) linear infinite alternate}@keyframes gxx{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+.cx{animation:cxx var(--d,2.4s) ease-in-out infinite alternate}@keyframes cxx{from{transform:scaleX(.05)}to{transform:none}}
+.cxr{animation:cxrr var(--d,2.4s) ease-in-out infinite alternate}@keyframes cxrr{from{transform:none}to{transform:scaleX(.5)}}
+.cy{animation:cyy var(--d,3s) ease-in-out infinite alternate}@keyframes cyy{from{transform:scaleY(.12)}to{transform:none}}
+.cu{animation:cuu var(--d,3s) ease-in-out infinite alternate}@keyframes cuu{from{transform:scale(.86,.6)}to{transform:none}}
+.cx2{animation:cx22 var(--d,2s) ease-in-out infinite alternate}@keyframes cx22{from{transform:scale(.72,1.25)}to{transform:none}}
+.ap3{animation:ap33 7s ease-in-out infinite}@keyframes ap33{0%{transform:translate(62px,78px)}7%,17%{transform:translate(62px,126px)}24%{transform:translate(62px,84px)}34%{transform:translate(170px,84px)}41%,50%{transform:translate(170px,126px)}57%{transform:translate(170px,84px)}67%{transform:translate(278px,84px)}74%,84%{transform:translate(278px,126px)}92%,100%{transform:translate(278px,74px)}}
+.q1,.q2,.q3,.q4{animation:7s step-end infinite}.q2,.q3,.q4{opacity:0}.q1{animation-name:q1}.q2{animation-name:q2}.q3{animation-name:q3}.q4{animation-name:q4}
+@keyframes q1{0%{opacity:1}13%,100%{opacity:0}}@keyframes q2{0%{opacity:0}13%{opacity:1}46%,100%{opacity:0}}@keyframes q3{0%{opacity:0}46%{opacity:1}79%,100%{opacity:0}}@keyframes q4{0%{opacity:0}79%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ap3{transform:translate(170px,100px)}}
+.q0{animation:q0 2.2s step-end infinite}@keyframes q0{0%,50%{opacity:0}51%,100%{opacity:1}}

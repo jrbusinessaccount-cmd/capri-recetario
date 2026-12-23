@@ -2,7 +2,7 @@
 import sys,os,json,re,glob,datetime
 from PIL import Image,ImageOps
 
-ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp'}
+ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp','sc'}
 ID_RE=re.compile(r'^[a-z0-9-]+$')
 UPLOAD_RE=re.compile(r'/_blob/([A-Za-z0-9_-]+)')
 PHOTO_RE=re.compile(r'^img/[A-Za-z0-9._-]+$')
@@ -14,6 +14,9 @@ def sizes_ok(v):
 
 def sp_ok(v):
     return isinstance(v,dict) and all(k.isdigit() and isinstance(x,str) and PHOTO_RE.fullmatch(x) and os.path.isfile(x) for k,x in v.items())
+
+def sc_ok(v):
+    return isinstance(v,dict) and all(isinstance(k,str) and k.isdigit() and isinstance(x,str) and re.fullmatch(r'[a-z0-9]{2,20}',x) for k,x in v.items())
 
 def resize(src,dst):
     with Image.open(src) as im:
@@ -33,7 +36,10 @@ def main():
     while args:
         a=args.pop(0)
         if a=='--fotos':
+            if not args or args[0].startswith('--'):sys.exit('--fotos needs a folder after it')
+            if fotos_dir:sys.exit('--fotos was given twice')
             fotos_dir=args.pop(0)
+            if not os.path.isdir(fotos_dir):sys.exit(f'Not a folder: {fotos_dir}')
         elif a=='--faltan':
             faltan=True
         else:
@@ -74,6 +80,8 @@ def main():
             sys.exit(f'Invalid sizes line {num}')
         if 'sp' in data and not sp_ok(data['sp']):
             sys.exit(f'Invalid sp line {num}')
+        if 'sc' in data and not sc_ok(data['sc']):
+            sys.exit(f'Invalid sc line {num}')
         clean={k:v for k,v in data.items() if k in ALLOWED_KEYS}
         clean['id']=rid
         clean['photos']=[]
