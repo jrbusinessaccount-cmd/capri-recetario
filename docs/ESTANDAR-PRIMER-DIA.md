@@ -27,3 +27,12 @@ Justin: "as we build recipes, that should be a standard rule." Nadie tiene que p
 
 ## Cómo se revisa
 `python3 tools/revisar.py` revisa cada receta y falla si falta algo (tiempo, porqué, punto crítico, utensilios, enlace, dibujo, cantidad). Se corre antes de publicar. Después, las pruebas de pantalla en los tres tamaños.
+
+
+## Mejoras del libro (26 dic 2026)
+
+- **Sin internet:** `sw.js` y `archivos.json`. Después de agregar o cambiar algo en `img/`, corra `python3 tools/empacar.py` antes de publicar.
+- **Alérgenos:** el filtro junta el campo `allergens`, los nombres de los ingredientes y las recetas enlazadas que la tarjeta usa. Un campo vacío o que diga "revisar" sale como "lea la etiqueta".
+- **Rótulo:** la fecha de botar sale del campo `store` ("nevera, 3 días"). Sin un tiempo escrito, la persona escoge los días.
+- **Plan con horas:** campo `plan` = `{sirve, kg, minKg, kgN, diaN, tareas:[{d, h, t, id, k, x}]}`. `d` = días antes, `h` = hora si se sirve a `sirve`, `k` = se corre con el peso, `x` = texto en vez de hora.
+- **Voz, temporizadores, imprimir y reportar** funcionan en todas las recetas sin datos extra.
