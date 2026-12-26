@@ -31,8 +31,8 @@ for r in R:
         o=(r.get('ovs')or{}).get(str(i))
         if len(s)>430: x(r,f'paso {i+1} muy largo ({len(s)} letras): pártalo')
         if re.search(r'AIRE CALIENTE|VAPOR ·',s) and '°C' in s and not o: x(r,f'paso {i+1} usa el Rational y no muestra el horno')
-        if o and not re.search(r'\d',o.get('d','')): x(r,f'paso {i+1} horno sin grados')
-        if o and '°C' in s and re.sub(r'\D','',o['d']) not in s: x(r,f'paso {i+1} el dibujo del horno no dice lo mismo que el texto')
+        if o and not o.get('n') and not re.search(r'\d',o.get('d','')): x(r,f'paso {i+1} horno sin grados')
+        if o and o.get('d') and '°C' in s and re.sub(r'\D','',o['d']) not in s: x(r,f'paso {i+1} el dibujo del horno no dice lo mismo que el texto')
         if re.search(r'al gusto|según el vaso|un poco de sal',s): x(r,f'paso {i+1} cantidad vaga')
     for k in('ovs','sp','sc'):
         for i,v in (r.get(k) or {}).items():
