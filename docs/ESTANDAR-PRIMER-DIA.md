@@ -16,5 +16,14 @@ Vale para recetas, fichas, hojas de preparación, menús, pantallas de cocina y 
 11. **Un solo estilo: papel y tinta.** Fondo crema #FDF8F0, letra #1C1A18, el color de la marca solo como acento, Space Grotesk y DM Sans, un solo botón principal. Letra oscura sobre fondo claro: se lee mejor con buena y con poca luz.
 12. **Nada se corta, se monta ni se aprieta** a 320, 390 y 980 px. Letra de 18 px o más en la cocina, botones de 56 px o más.
 
+## Regla fija para cada receta nueva (26 dic 2026)
+Justin: "as we build recipes, that should be a standard rule." Nadie tiene que pedirlo: toda receta nueva sale completa desde el primer día.
+- Dibujo en tinta para cada paso, el que muestra ESE paso, y con movimiento. Mientras falta el dibujo, va la escena animada; nunca un paso vacío.
+- Panel del horno en cada paso del Rational: modo, humedad, temperatura y tiempo, o el programa con su nombre.
+- Gramos enteros y cantidades normales (13 g, 150 g). Nunca decimales.
+- Temporizador, punto crítico, porqué, alérgenos, utensilios y tarjetas enlazadas.
+- Restaurante (`rest`: goat, capri o joes) para que caiga en su sección, y dibujo de portada (`cov`).
+- Si es un menú: calculadora de personas (`menu`) y plan de trabajo contado hacia atrás desde la hora de servir.
+
 ## Cómo se revisa
 `python3 tools/revisar.py` revisa cada receta y falla si falta algo (tiempo, porqué, punto crítico, utensilios, enlace, dibujo, cantidad). Se corre antes de publicar. Después, las pruebas de pantalla en los tres tamaños.

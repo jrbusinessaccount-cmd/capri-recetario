@@ -2,7 +2,7 @@
 import sys,os,json,re,glob,datetime
 from PIL import Image,ImageOps
 
-ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp','sc'}
+ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp','sc','rest','cov','menu'}
 ID_RE=re.compile(r'^[a-z0-9-]+$')
 UPLOAD_RE=re.compile(r'/_blob/([A-Za-z0-9_-]+)')
 PHOTO_RE=re.compile(r'^img/[A-Za-z0-9._-]+$')
