@@ -32,6 +32,7 @@ function cookVis(r,i,t){
   if(o){const num=t.includes(String(o.d).replace(/\D/g,'')||'§'),sv=num||r.isNew?ovenSVG(o.m,o.h,o.d,o.t):ovenSVG(o.m,'guardado de Capri','Programa','');
     return `<div class="vis vov">${sv}</div>${num||r.isNew?'':'<p class="vh">Use el programa guardado de Capri. No cambie grados ni tiempo.</p>'}`}
   if(r.sp&&r.sp[i])return `<div class="vis vph"><img src="${esc(r.sp[i])}" alt="Así se hace este paso"></div>`;
+  const ar=arteDe(r.title,t);if(ar)return arteHTML(ar);
   const k=escena(r,i,t);
   if(r.lay&&(k==='poner'||k==='platoflor'||k==='cerrar'&&!(i in (r.sc||{})))&&r.lay.some(l=>l.s<=i))return `<div class="vis vst">${stackSVG(r.lay,r.lay.filter(l=>l.s<=i).length)}</div>`;
   return `<div class="vis">${escSVG(k,t,baseDe(r),r.title)}</div>`}
@@ -52,7 +53,7 @@ function drawMise(r,tot){
   <div class="cuanto">${r.sizes?`<div class="szs" role="group" aria-label="Tamaño">${r.sizes.map((s,k)=>`<button data-csz="${k}" aria-pressed="${sz===k}"><b>${esc(s.n)}</b></button>`).join('')}</div>`:''}
   <div class="cq"><span>Va a hacer</span><button data-cm="-1" aria-label="Menos">−</button><b>${fmtM(mult)}</b><button data-cm="1" aria-label="Más">+</button><span>${esc(un)}</span></div>
   ${r.fromIng!=null&&r.ing[r.fromIng]?`<label class="chv">¿Cuánta tiene? <small>${esc(r.ing[r.fromIng].n.split(/[,(]/)[0])}</small><span><input id="chv" type="number" inputmode="numeric" min="1" placeholder="${parseInt(String(r.ing[r.fromIng].q).replace(/\./g,''))}"> g</span></label>`:''}</div>
-  <ul class="mz"><li class="${T.m?'on':''}"><button data-tk="m" class="man"><i>✓</i><span>Lávese las manos, 20 segundos con jabón</span>${escSVG('manos','agua')}</button></li></ul>
+  <ul class="mz"><li class="${T.m?'on':''}"><button data-tk="m" class="man"><i>✓</i><span>Lávese las manos, 20 segundos con jabón</span><img class="mim" src="img/arte/manos.webp" alt="" width="1000" height="588"></button></li></ul>
   <h3>Ingredientes</h3><ul class="mz">${(r.ing||[]).map((g,k)=>{const lk=subDe(r,g.n);return `<li class="${T['i'+k]?'on':''}"><button data-tk="i${k}"><i>✓</i><span>${esc(nm(g.n))}${!lk&&(COMPRA.test(g.n)||nm(g.n)!==g.n)?'<em>se compra listo</em>':''}</span><b>${esc(scaleQ(g.q,mf()))}</b></button>${lk?`<button class="ir" data-irr="${esc(lk.id)}">Cómo se hace: ${esc(lk.title)} →</button>`:''}</li>`}).join('')}</ul>
   ${ut.length?`<h3>Utensilios</h3><ul class="mz ut">${ut.map((u,k)=>`<li class="${T['u'+k]?'on':''}"><button data-tk="u${k}"><i>✓</i><span>${esc(u.charAt(0).toUpperCase()+u.slice(1))}</span></button></li>`).join('')}</ul>`:''}
   <h3>Cómo quiere verla</h3><div class="mod" role="group" aria-label="Modo"><button data-rap="0" aria-pressed="${!ck.rap}"><b>Guiada</b><span>Un paso por pantalla, con dibujo</span></button><button data-rap="1" aria-pressed="${!!ck.rap}"><b>Rápida</b><span>Ya la conozco: todo en una lista</span></button></div>

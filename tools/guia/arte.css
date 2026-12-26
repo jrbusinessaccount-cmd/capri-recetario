@@ -1,0 +1,4 @@
+/* dibujos en tinta */
+.cm .arte{position:relative;overflow:hidden;border:1px solid var(--line);background:#FBF3E1;aspect-ratio:1000/588;max-width:min(560px,61vh)}.arte img{display:block;width:100%;height:100%;object-fit:cover}.arte .ani{position:absolute;inset:0;display:block}.arte .mvb{position:absolute;right:2px;top:2px;width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;background:none;color:#1C1A18}.cm .arte .mvb svg{width:40px;height:40px;padding:9px;border:1px solid #1C1A18;border-radius:99px;background:#FDF8F0;fill:currentColor}.arte .pl,.arte.quieto .pa,.arte.quieto .ani{display:none}.arte.quieto .pl{display:inline}.man .mim{flex:none;width:112px;height:auto;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.arte .ani,.arte .mvb{display:none}}
+/* fin dibujos en tinta */

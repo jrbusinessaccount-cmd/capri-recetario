@@ -40,4 +40,11 @@ for r in R:
             if k=='sc' and v not in ESC: x(r,f'dibujo desconocido {v}')
     for k in('tw','to'):
         if r.get(k) and len(r[k])!=n: x(r,f'{k} no tiene un valor por paso')
+# los dibujos en tinta: cada uno que nombra la página existe, y no sobra ninguno (tools/guia/arte.js)
+import os
+_t=re.search(r"const ARTE=.*?t=\{(.*?)\};",H,re.S)
+if _t:
+    d=os.path.join(os.path.dirname(os.path.abspath(f)),'img','arte'); N=set(re.findall(r"'([a-z0-9-]+)':",_t.group(1)))|{'manos'}; Q=set(re.findall(r'"([a-z0-9-]+)"',re.search(r'ARTE_QUIETO=new Set\((.*?)\)',H).group(1)))
+    mal+=[f'dibujo {n}: falta {e}' for n in sorted(N) for e in(['webp'] if n in Q else ['webp','avif']) if not os.path.isfile(f'{d}/{n}.{e}')]
+    mal+=[f'dibujo {x} no lo usa ningún paso' for x in sorted(os.listdir(d)) if x.rsplit('.',1)[0] not in N]
 print('\n'.join(mal) or f'OK: {len(R)} recetas cumplen el estándar'); sys.exit(bool(mal))
