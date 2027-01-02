@@ -2,7 +2,7 @@
 import sys,os,json,re,glob,datetime
 from PIL import Image,ImageOps
 
-ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp','sc','rest','cov','menu','plan'}
+ALLOWED_KEYS={'id','cat','title','time','yield','unit','store','ing','steps','plate','why','crit','wrong','tools','allergens','pending','links','photos','deleted','updated','rat','ovs','pc','nphoto','fromIng','sizes','sp','sc','rest','cov','menu','plan','bib'}
 ID_RE=re.compile(r'^[a-z0-9-]+$')
 UPLOAD_RE=re.compile(r'/_blob/([A-Za-z0-9_-]+)')
 PHOTO_RE=re.compile(r'^img/[A-Za-z0-9._-]+$')
@@ -17,6 +17,14 @@ def sp_ok(v):
 
 def sc_ok(v):
     return isinstance(v,dict) and all(isinstance(k,str) and k.isdigit() and isinstance(x,str) and re.fullmatch(r'[a-z0-9]{2,20}',x) for k,x in v.items())
+
+def bib_ok(v):
+    if v is None:return True
+    if not isinstance(v,dict) or set(v)-{'k','v'}:return False
+    k=v.get('k')
+    variante=v.get('v','a')
+    if not isinstance(k,str) or not ID_RE.fullmatch(k) or variante not in ('a','b'):return False
+    return os.path.isfile(os.path.join(ASSET_DIR,f'b-{k}-{variante}.webp'))
 
 def resize(src,dst):
     with Image.open(src) as im:
@@ -82,6 +90,8 @@ def main():
             sys.exit(f'Invalid sp line {num}')
         if 'sc' in data and not sc_ok(data['sc']):
             sys.exit(f'Invalid sc line {num}')
+        if 'bib' in data and not bib_ok(data['bib']):
+            sys.exit(f'Invalid bib line {num}')
         clean={k:v for k,v in data.items() if k in ALLOWED_KEYS}
         clean['id']=rid
         clean['photos']=[]

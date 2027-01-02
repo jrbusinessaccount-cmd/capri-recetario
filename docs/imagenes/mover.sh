@@ -1,0 +1,1 @@
+n=$1; o=$2; [ -s avif/$o.avif ] && exit; ffmpeg -v error -y -i $n -an -vf "fps=20,scale=896:504:flags=lanczos,format=yuv420p" -c:v libsvtav1 -crf ${3:-40} -preset 5 -g 400 -loop 0 -f avif avif/$o.avif || echo FAIL $o
